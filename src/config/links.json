@@ -1,9 +1,13 @@
 {
 	"github": "https://github.com/socram03",
+	"clip": "https://clip.tech/",
+	"seyfert": {
+		"source": "https://github.com/tiramisulabs/seyfert",
+		"site": "https://seyfert.dev"
+	},
 	"rrss": {
 		"discord": "https://discord.gg/yePMqxV5Wq",
 		"twitter": "https://twitter.com/promedio_person",
-		"linkendin": "https://www.linkedin.com/in/socram09/",
-		"seyfert": "https://seyfert.dev"
+		"linkedin": "https://www.linkedin.com/in/socram09/"
 	}
 }

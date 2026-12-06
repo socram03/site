@@ -1,0 +1,357 @@
+---
+import links from '../config/links.json';
+import '../styles/manga.css';
+
+const stamps = [
+	{ label: 'Clip.tech', href: links.clip },
+	{ label: 'GitHub', href: links.github },
+	{ label: 'Discord', href: links.rrss.discord },
+	{ label: 'Twitter / X', href: links.rrss.twitter },
+	{ label: 'LinkedIn', href: links.rrss.linkedin }
+];
+---
+
+<div class="sheet" data-manga>
+	<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+		<defs>
+			<pattern id="dots" width="4.5" height="4.5" patternUnits="userSpaceOnUse">
+				<circle cx="2.25" cy="2.25" r="1" class="dots-ink"></circle>
+			</pattern>
+			<pattern id="dots-dense" width="3" height="3" patternUnits="userSpaceOnUse">
+				<rect width="3" height="3" class="dots-paper"></rect>
+				<circle cx="1.5" cy="1.5" r="1.15" class="dots-solid"></circle>
+			</pattern>
+		</defs>
+	</svg>
+
+	<header class="margin margin-top">
+		<p class="chap">
+			<span class="jp" aria-hidden="true">第1話</span>
+			<span class="rule" aria-hidden="true"></span>
+			<span>Chapter 1 — <i>in which nothing compiles</i></span>
+		</p>
+		<button class="edition" type="button" data-edition aria-label="Switch to Paper Print edition">
+			<span class="moon" aria-hidden="true"></span>
+			<span data-edition-for="dark">Night Ink</span>
+			<span data-edition-for="light">Paper Print</span>
+			<small>edition</small>
+			<span class="kachi" aria-hidden="true" data-kachi>カチッ</span>
+		</button>
+	</header>
+
+	<main class="panels">
+		<!-- ROW A — splash -->
+		<div class="row row-a">
+			<section class="panel p-splash" aria-labelledby="splash-title" data-splash>
+				<div class="frame">
+					<div class="art">
+						<svg class="speed" data-burst="splash" aria-hidden="true" focusable="false"><path></path></svg>
+						<div class="tone" aria-hidden="true"></div>
+
+						<h1 class="title" id="splash-title"><span class="name">MARCOS</span></h1>
+
+						<div class="face">
+							<button class="poke" type="button" aria-label="Poke Marcos" data-poke>
+								<span class="flash" aria-hidden="true"></span>
+								<img
+									src="/img/avatar.webp"
+									width="512"
+									height="512"
+									alt=""
+									fetchpriority="high"
+									draggable="false"
+								/>
+								<span class="emote" aria-hidden="true">
+									<span class="bang">!?</span>
+									<svg class="drop" viewBox="0 0 24 34">
+										<path d="M12 2 C 16 12, 22 18, 22 24 A10 10 0 0 1 2 24 C 2 18, 8 12, 12 2 Z"></path>
+									</svg>
+									<svg class="marks" viewBox="0 0 40 40">
+										<path d="M30 34 L18 20 M22 36 L6 26 M34 26 L28 8"></path>
+									</svg>
+								</span>
+							</button>
+							<span class="hint poke-hint" aria-hidden="true">↑ poke</span>
+						</div>
+
+						<div class="splash-copy">
+							<p class="caption">
+								I’m Marcos. I build backend platforms, TypeScript tooling, and Discord internals.
+								Mostly after noon, preferably without touching CSS.
+							</p>
+							<p class="dayjob">
+								<span class="dayjob-head">
+									At <a href={links.clip} target="_blank" rel="noreferrer">Clip.tech ↗</a>
+								</span>
+								Shipping the whole platform: APIs, bots, workers, infra, and the agent workflows
+								gluing it together.
+							</p>
+						</div>
+					</div>
+				</div>
+
+				<p class="bubble say-hello" aria-live="polite">
+					<span data-hello>hello, internet.</span>
+					<svg class="tail" viewBox="0 0 46 46" aria-hidden="true"><path d="M8 2 Q 12 26 2 44 Q 26 26 34 2"></path></svg>
+				</p>
+			</section>
+		</div>
+
+		<!-- ROW B — Seyfert vs. tsc + the cat -->
+		<div class="row row-b">
+			<section class="panel p-seyfert" id="things-i-made" aria-labelledby="seyfert-title">
+				<div class="frame">
+					<div class="art">
+						<div class="tone" aria-hidden="true"></div>
+						<p class="sey-kick">TypeScript framework for Discord bots.</p>
+						<h2 class="sey-title" id="seyfert-title">SEYFERT</h2>
+						<span class="sey-vs">VS. THE TYPESCRIPT COMPILER</span>
+						<p class="caption">
+							I maintain it: Gateway, REST, and the type-level gymnastics. Still haven’t walked away.
+						</p>
+						<p class="sey-status"><b>STATUS:</b> rewriting type inference, again</p>
+						<div class="sey-links">
+							<a class="ink-btn solid" href={links.seyfert.source} target="_blank" rel="noreferrer">GITHUB ↗</a>
+							<a class="ink-btn" href={links.seyfert.site} target="_blank" rel="noreferrer">SEYFERT.DEV ↗</a>
+						</div>
+
+						<div class="sey-boss" data-tsc="angry" data-boss>
+							<div class="shout-wrap" data-shout-wrap>
+								<p class="shout">
+									<span aria-live="polite" data-shout>
+										<span><b>TS2589!</b> type instantiation is excessively deep and possibly infinite.</span>
+									</span>
+								</p>
+							</div>
+							<button class="golem" type="button" data-golem aria-label="Hit the TypeScript compiler">
+								<svg viewBox="0 0 140 170" aria-hidden="true" focusable="false">
+									<path
+										class="g-body"
+										d="M4 174 C 2 146 8 118 20 98 L 5 85 L 26 86 C 28 70 34 58 44 50 L 33 23 L 54 40 L 62 11 L 75 36 L 96 13 L 92 44 C 104 54 110 68 112 84 L 135 73 L 122 98 C 132 120 138 148 136 174 Z"
+									></path>
+									<path class="g-hatch" d="M112 114 l 11 -9 M114 126 l 13 -11 M116 138 l 15 -12 M14 126 l 8 -7 M12 138 l 10 -9"></path>
+									<g class="g-angry">
+										<path class="g-eye" d="M36 67 L 63 78 L 61 85 L 40 82 Z"></path>
+										<path class="g-eye" d="M104 67 L 79 78 L 81 85 L 100 82 Z"></path>
+										<circle class="g-pupil" cx="55" cy="80.5" r="2.4"></circle>
+										<circle class="g-pupil" cx="87" cy="80.5" r="2.4"></circle>
+										<!-- its mouth is the red squiggly underline -->
+										<path class="g-squiggle" d="M45 106 q 4.2 -7 8.4 0 t 8.4 0 t 8.4 0 t 8.4 0 t 8.4 0 t 8.4 0"></path>
+									</g>
+									<g class="g-stunned">
+										<circle class="g-eye" cx="50" cy="79" r="10"></circle>
+										<circle class="g-eye" cx="91" cy="79" r="10"></circle>
+										<circle class="g-pupil" cx="50" cy="79" r="1.8"></circle>
+										<circle class="g-pupil" cx="91" cy="79" r="1.8"></circle>
+										<path class="g-mouth" d="M60 106 h 20"></path>
+									</g>
+									<text class="g-text" x="70" y="134" text-anchor="middle">tsc</text>
+									<text class="g-count" x="70" y="149" text-anchor="middle" data-hits></text>
+								</svg>
+								<span class="krak" aria-hidden="true">KRAK!</span>
+							</button>
+							<span class="hint golem-hint" aria-hidden="true">hit it →</span>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="panel p-cat" aria-label="Status, per the cat">
+				<div class="frame">
+					<div class="art">
+						<div class="tone" aria-hidden="true"></div>
+						<button class="cat-btn" type="button" data-cat aria-label="Ask the cat for the next status excuse">
+							<span class="cat-top">
+								<span class="cat-cap">Status, per the cat</span>
+								<span class="hint" aria-hidden="true">↓ poke</span>
+							</span>
+							<span class="bubble cat-say" data-cat-say>
+								<span data-excuse>busy procrastinating</span>
+								<span class="n" data-excuse-n aria-hidden="true">1/9</span>
+								<svg class="tail" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 2 Q 6 24 -4 38 Q 20 24 28 2"></path></svg>
+							</span>
+							<svg class="cat-svg" viewBox="0 0 220 118" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+								<ellipse class="c-shadow" cx="112" cy="108" rx="104" ry="10"></ellipse>
+								<path class="c-line c-tail-ink" d="M184 92 C 206 96 206 112 176 111 C 150 110 128 110 110 108"></path>
+								<path class="c-tail-fill" d="M184 92 C 206 96 206 112 176 111 C 150 110 128 110 110 108"></path>
+								<path class="c-fill" d="M52 104 C 46 70 78 46 120 46 C 160 46 190 62 190 92 C 190 102 184 106 176 106 L 62 106 C 56 106 52 106 52 104 Z"></path>
+								<path class="c-line" d="M52 104 C 46 70 78 46 120 46 C 160 46 190 62 190 92 C 190 102 184 106 176 106 L 62 106"></path>
+								<path class="c-thin" d="M124 48 q 6 10 1 20 M140 49 q 6 10 1 18 M156 53 q 5 9 1 16 M170 60 q 4 7 0 13"></path>
+								<path class="c-thin" d="M120 92 q 18 6 36 0"></path>
+								<g>
+									<path class="c-fill" d="M30 80 C 26 64 30 52 36 46 L 34 22 L 52 38 C 58 36 66 36 72 38 L 88 22 L 86 46 C 92 54 94 66 90 80 C 86 94 72 100 60 100 C 46 100 34 94 30 80 Z"></path>
+									<path class="c-line ear-l" d="M36 46 L 34 22 L 52 38"></path>
+									<path class="c-line" d="M30 80 C 26 64 30 52 36 46 M52 38 C 58 36 66 36 72 38 L 88 22 L 86 46 C 92 54 94 66 90 80 C 86 94 72 100 60 100 C 46 100 34 94 30 80"></path>
+									<path class="c-thin" d="M39 32 L 41 41 M82 31 L 79 41"></path>
+									<path class="c-line" d="M42 68 q 6 6 12 0 M66 68 q 6 6 12 0"></path>
+									<path class="c-nose" d="M57 76 L 63 76 L 60 80 Z"></path>
+									<path class="c-thin" d="M54 82 q 3 4 6 0 q 3 4 6 0"></path>
+									<path class="c-thin" d="M40 78 L 20 74 M40 84 L 22 88 M80 78 L 100 74 M80 84 L 98 88"></path>
+									<path class="c-thin c-brow" d="M44 62 l 8 -3 M68 59 l 8 3"></path>
+								</g>
+								<ellipse class="c-fill" cx="48" cy="104" rx="11" ry="5.5"></ellipse>
+								<ellipse class="c-line c-paw" cx="48" cy="104" rx="11" ry="5.5"></ellipse>
+								<ellipse class="c-fill" cx="74" cy="105" rx="11" ry="5.5"></ellipse>
+								<ellipse class="c-line c-paw" cx="74" cy="105" rx="11" ry="5.5"></ellipse>
+							</svg>
+						</button>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<!-- ROW C — panic ↔ XD -->
+		<div class="row row-c">
+			<section class="panel p-panic" data-state="panic" aria-label="Frontend feelings" data-panic-panel>
+				<div class="frame">
+					<div class="art">
+						<svg class="speed" data-burst="panic" aria-hidden="true" focusable="false"><path></path></svg>
+						<div class="tone" aria-hidden="true"></div>
+						<button class="panic-btn" type="button" data-panic aria-pressed="false" aria-label="Calm down">
+							<span class="panic-face" aria-hidden="true">
+								<img class="face-panic" src="/img/avatar-panic.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
+								<img class="face-calm" src="/img/avatar.webp" width="512" height="512" alt="" loading="lazy" draggable="false" />
+							</span>
+							<span class="panic-say" data-scream>
+								<span class="scream"><span>OH GOD, I <em>HATE</em> FRONTEND</span></span>
+							</span>
+							<span class="calm-say"><span class="box">status: <span>XD</span></span></span>
+							<span class="sfx-red" aria-hidden="true">ガーン</span>
+							<span class="sfx-calm" aria-hidden="true">シーン</span>
+						</button>
+						<span class="hint panic-hint" aria-hidden="true" data-panic-hint>click to calm down</span>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<!-- ROW D — gag strip -->
+		<div class="row row-d">
+			<section class="panel p-gag p-alarm" aria-label="Alarm clock" data-alarm-panel>
+				<div class="frame">
+					<div class="art">
+						<span class="nomorn" aria-hidden="true">NO<br />MORNINGS</span>
+						<button class="gag-btn" type="button" data-alarm aria-pressed="false" aria-label="Silence the alarm clock">
+							<svg class="clock" viewBox="-8 0 136 126" aria-hidden="true" focusable="false">
+								<g class="ring">
+									<path class="k-solid" d="M14 42 A20 20 0 0 1 44 16 Z"></path>
+									<path class="k-solid" d="M76 16 A20 20 0 0 1 106 42 Z"></path>
+									<line class="k-line" x1="60" y1="28" x2="60" y2="16"></line>
+									<circle class="k-solid" cx="60" cy="13" r="5"></circle>
+									<line class="k-line k-leg" x1="36" y1="104" x2="26" y2="120"></line>
+									<line class="k-line k-leg" x1="84" y1="104" x2="94" y2="120"></line>
+									<circle class="k-solid" cx="60" cy="68" r="41"></circle>
+									<circle class="k-face" cx="60" cy="68" r="32"></circle>
+									<path class="k-line k-ticks" d="M60 40 v6 M60 90 v6 M32 68 h6 M82 68 h6"></path>
+									<line class="k-hand" x1="60" y1="68" x2="51" y2="84"></line>
+									<line class="k-hand k-hand-min" x1="60" y1="68" x2="60" y2="45"></line>
+									<circle class="k-solid" cx="60" cy="68" r="3.5"></circle>
+									<text class="dizzy" x="60" y="6" text-anchor="middle">★ ★ ★</text>
+								</g>
+								<path class="k-vib" d="M4 56 q -7 10 0 22 M-4 50 q -8 16 0 34 M116 56 q 7 10 0 22 M124 50 q 8 16 0 34"></path>
+							</svg>
+							<span class="jiri" aria-hidden="true">ジリリリ</span>
+							<span class="bam" aria-hidden="true">BAM!</span>
+							<span class="gag-cap" data-alarm-cap>7:00 a.m. is unacceptable.</span>
+						</button>
+					</div>
+				</div>
+			</section>
+
+			<section class="panel p-gag p-cake" data-bites="0" aria-label="Cake" data-cake-panel>
+				<div class="frame">
+					<div class="art">
+						<div class="tone" aria-hidden="true"></div>
+						<button class="gag-btn" type="button" data-cake aria-label="Take a bite of cake">
+							<svg class="cake" viewBox="0 0 124 100" aria-hidden="true" focusable="false">
+								<defs>
+									<mask id="bite-mask" maskUnits="userSpaceOnUse" x="-10" y="-10" width="150" height="120">
+										<rect x="-10" y="-10" width="150" height="120" fill="#fff"></rect>
+										<!-- each bite: a slab up to the circle centres, then circles for the scalloped edge -->
+										<g fill="#000">
+											<g class="bite b1"><rect x="-10" y="-10" width="22" height="120"></rect><circle cx="12" cy="60" r="12"></circle><circle cx="20" cy="72" r="11"></circle><circle cx="12" cy="82" r="11"></circle></g>
+											<g class="bite b2"><rect x="-10" y="-10" width="44" height="120"></rect><circle cx="34" cy="52" r="12"></circle><circle cx="40" cy="66" r="12"></circle><circle cx="34" cy="80" r="12"></circle></g>
+											<g class="bite b3"><rect x="-10" y="-10" width="68" height="120"></rect><circle cx="58" cy="46" r="13"></circle><circle cx="64" cy="60" r="13"></circle><circle cx="58" cy="76" r="13"></circle></g>
+											<rect class="bite b4" x="-10" y="-10" width="150" height="96"></rect>
+										</g>
+									</mask>
+								</defs>
+								<ellipse cx="62" cy="88" rx="58" ry="8.5" class="ck-fill ck-line"></ellipse>
+								<ellipse cx="62" cy="88" rx="44" ry="5" class="ck-plate"></ellipse>
+								<g mask="url(#bite-mask)">
+									<path class="ck-tone ck-line" d="M98 36 L112 42 L112 76 L98 70 Z"></path>
+									<path class="ck-fill ck-line" d="M14 52 L98 36 L98 68 L14 84 Z"></path>
+									<path class="ck-tone" d="M14 60 L98 44 L98 51 L14 67 Z"></path>
+									<path class="ck-tone" d="M14 71 L98 55 L98 66 L14 82 Z"></path>
+									<path class="ck-layers" d="M14 60 L98 44 M14 67 L98 51 M14 71 L98 55"></path>
+									<path class="ck-fill ck-line" d="M14 52 L98 36 L112 42 Z"></path>
+									<path class="ck-fill ck-line" d="M84 40 q 1 -7 8 -5 q 4 -6 10 -1 q 7 -1 7 6 z"></path>
+									<path class="ck-dense ck-line" d="M87 24 C 87 17 107 17 107 24 C 107 31 101 38 97 41 C 93 38 87 31 87 24 Z"></path>
+									<ellipse class="ck-seed" cx="93" cy="26" rx="1.2" ry="1.8"></ellipse>
+									<ellipse class="ck-seed" cx="101" cy="25" rx="1.2" ry="1.8"></ellipse>
+									<ellipse class="ck-seed" cx="97" cy="32" rx="1.2" ry="1.8"></ellipse>
+									<ellipse class="ck-seed" cx="92" cy="33" rx="1" ry="1.5"></ellipse>
+									<ellipse class="ck-seed" cx="102" cy="31" rx="1" ry="1.5"></ellipse>
+									<path class="ck-line ck-leaves" d="M89 19 L93 13 L96 18 L100 11 L102 18 L106 14 L105 21"></path>
+								</g>
+								<circle class="crumb" cx="22" cy="88" r="1.6"></circle>
+								<circle class="crumb" cx="30" cy="91" r="1.2"></circle>
+								<circle class="crumb" cx="16" cy="92" r="1"></circle>
+								<circle class="crumb" cx="40" cy="90" r="1.4"></circle>
+								<path class="spark" d="M22 36 L16 26 M34 31 L31 20 M11 44 L3 38 M113 20 L121 14 M115 30 L124 28 M108 10 L112 3"></path>
+							</svg>
+							<span class="mogu" aria-hidden="true" data-mogu>もぐ</span>
+							<span class="gag-cap" data-cake-cap>python, as a treat.</span>
+						</button>
+					</div>
+				</div>
+			</section>
+
+			<section class="panel p-gag p-cal" aria-label="A date" data-cal-panel>
+				<div class="frame">
+					<div class="art">
+						<div class="tone" aria-hidden="true"></div>
+						<button class="gag-btn" type="button" data-cal aria-label="Check the date: 28 September">
+							<span class="cal" data-cal-card>
+								<span class="cal-rings" aria-hidden="true"><i></i><i></i></span>
+								<span class="cal-month">SEP</span>
+								<span class="cal-day">28</span>
+								<span class="cal-note">
+									<span class="cal-plain">something happens</span>
+									<span class="cal-bday">BIRTHDAY MODE:<br />ACTIVATED</span>
+								</span>
+							</span>
+						</button>
+					</div>
+				</div>
+			</section>
+		</div>
+	</main>
+
+	<footer class="margin margin-bottom">
+		<nav aria-label="Elsewhere">
+			<ul class="stamps">
+				{
+					stamps.map(({ label, href }) => (
+						<li>
+							<a class="stamp" href={href} target="_blank" rel="noreferrer">
+								{label} <span aria-hidden="true">↗</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+		<p class="folio"><span>vol. 01</span> <b>— 1 —</b></p>
+	</footer>
+
+	<!-- The gag captions live inside buttons, so their punchlines are announced from here. -->
+	<p class="sr-only" aria-live="polite" data-announcer></p>
+	<div class="fx" aria-hidden="true" data-fx></div>
+</div>
+
+<script>
+	import { initMangaPage } from '../scripts/manga';
+
+	initMangaPage();
+</script>

@@ -1,24 +1,59 @@
 ---
 import '../styles/global.css';
+import { DEFAULT_THEME, THEME_COLORS, THEME_STORAGE_KEY } from '../scripts/theme';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
 
 const {
-  title = 'socram09 — internet desk',
-  description = 'A small digital desk full of projects, cats, and avoidable frontend incidents.',
+	title = 'Marcos — Chapter 1',
+	description = 'Marcos builds backend platforms, TypeScript tooling, and Discord internals. A one-page manga in which nothing compiles.'
 } = Astro.props;
+
+const textFonts =
+	'https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Shantell+Sans:ital,wght@0,500;0,700;1,700&family=Shippori+Mincho:wght@500;700&display=swap';
+// Dela Gothic One is only used for SFX, so request just the glyphs on the page.
+const sfxGlyphs = '第1話ガーンシジリリリカチッもぐ';
+const sfxFont = `https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap&text=${encodeURIComponent(sfxGlyphs)}`;
 ---
 
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="description" content={description} />
-    <meta name="author" content="socram09" />
-    <meta name="theme-color" content="#211820" />
-    <title>{title}</title>
-    <link rel="icon" href="/favicon.ico" />
-  </head>
-  <body>
-    <slot />
-  </body>
+<html lang="en" data-theme={DEFAULT_THEME}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="description" content={description} />
+		<meta name="author" content="Marcos" />
+		<meta name="theme-color" content={THEME_COLORS[DEFAULT_THEME]} />
+		<script
+			is:inline
+			define:vars={{
+				storageKey: THEME_STORAGE_KEY,
+				themeColors: THEME_COLORS,
+				fallbackTheme: DEFAULT_THEME
+			}}
+		>
+			// Runs before first paint so a stored Paper Print edition never flashes Night Ink.
+			let theme = fallbackTheme;
+			try {
+				const stored = localStorage.getItem(storageKey);
+				if (stored && Object.hasOwn(themeColors, stored)) theme = stored;
+			} catch {
+				// Storage can be blocked (private mode, disabled site data); keep the default edition.
+			}
+			document.documentElement.dataset.theme = theme;
+			document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColors[theme]);
+		</script>
+		<title>{title}</title>
+		<link rel="icon" href="/favicon.ico" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href={textFonts} />
+		<link rel="stylesheet" href={sfxFont} />
+	</head>
+	<body>
+		<slot />
+	</body>
 </html>
